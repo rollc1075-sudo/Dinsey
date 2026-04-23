@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>200 Days of Magic | Our Fairy Tale</title>
+    <style>
+        :root {
+            --disney-blue: #00a8e1;
+            --castle-gold: #ffcf40;
+            --magic-purple: #6a5acd;
+            --princess-pink: #ffb7ce;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'cursive', sans-serif; /* Playful Disney vibe */
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Sparkle Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Page Management */
+        .page {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            padding: 40px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: magicFade 1s ease-out;
+        }
+
+        .active { display: flex; }
+
+        @keyframes magicFade {
+            from { opacity: 0; transform: scale(0.9) rotate(-2deg); }
+            to { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 3rem;
+            text-shadow: 0 0 15px var(--castle-gold);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .para-text {
+            max-width: 600px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 30px;
+            border: 2px solid var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .image-container {
+            width: 280px;
+            height: 280px;
+            border: 8px solid white;
+            margin: 20px 0;
+            border-radius: 50%; /* Mickey Mouse Ear Style circle */
+            overflow: hidden;
+            box-shadow: 0 0 25px var(--castle-gold);
+            background: #fff;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Disney Buttons */
+        .btn-next {
+            padding: 15px 45px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(to right, var(--disney-blue), var(--magic-purple));
+            border: 3px solid white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-next:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px var(--castle-gold);
+        }
+
+        input[type="password"] {
+            padding: 15px;
+            border-radius: 25px;
+            border: 3px solid var(--castle-gold);
+            background: white;
+            color: #333;
+            font-size: 1.2rem;
+            text-align: center;
+            outline: none;
+        }
+
+        .gift-box {
+            padding: 30px;
+            border: 4px dotted var(--castle-gold);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .code {
+            font-size: 2rem;
+            color: var(--castle-gold);
+            font-weight: bold;
+            letter-spacing: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="duoSong" loop>
+    <source src="Lauv - Steal The Show.mp3" type="audio/mpeg">
+</audio>
+
+    <div class="stars"></div>
+
+    <div class="page active" id="page1">
+        <h1>Once Upon a Time...</h1>
+        <div class="image-container">
+            <img src="Jennie.jpg" alt="Castle">
+        </div>
+        <p class="para-text">
+            200 days ago, our story began. It hasn't just been a journey; it's been a whole new world. You're the Mickey to my Minnie, and every day with you feels like a dream come true.
+        </p>
+        <button class="btn-next" onclick="nextPage(2)">Begin the Magic ✨</button>
+    </div>
+
+    <div class="page" id="page2">
+        <h1>The Royal Entrance</h1>
+        <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=1000" alt="Magic Key">
+        </div>
+        <p>Speak the Princess's name to unlock the kingdom.</p>
+        <br>
+        <input type="password" id="passInput" placeholder="Enter Name...">
+        <p id="error" style="color: #ffcf40; margin-top: 10px; display: none; font-weight: bold;">Oh boy! That's not the right name. Try again!</p>
+        <button class="btn-next" onclick="checkPassword()">Unlock the Gate</button>
+    </div>
+
+    <div class="page" id="page3">
+        <h1>A Whole New World</h1>
+        <div class="image-container">
+            <img src="Rap.jpg" alt="Lanterns">
+        </div>
+        <p class="para-text">
+            From fighting enemies in-game to laughing, these 200 days have been legendary. We're a team that even Pixar could get a script. You’re my favorite adventure!
+        </p>
+        <button class="btn-next" onclick="nextPage(4)">Follow the Lanterns →</button>
+    </div>
+
+    <div class="page" id="page4">
+        <h1>200 Days of Wishes</h1>
+        <div class="image-container">
+            <img src="11.11.jpg" alt="Stars">
+        </div>
+        <p class="para-text">
+            They say "Happily Ever After" is just for movies, but being your duo for 200 days makes me think otherwise. You're the magic in my everyday life. 
+        </p>
+        <button class="btn-next" onclick="nextPage(5)">Reach the Castle →</button>
+    </div>
+
+    <div class="page" id="page5">
+        <h1>Happily Ever After</h1>
+        <div class="gift-box">
+            <h3>YOUR ROYAL REWARD</h3>
+            <p class="code" id="giftCode">MAGIC-DUO-200</p>
+            <p style="margin-top: 10px; font-style: italic;">(Send this to your Prince to claim your surprise!)</p>
+        </div>
+        <p class="para-text">
+            To 200 days and infinity and beyond! I love our bond more than all the stars in the Disney sky. Happy 200 Days, Shruti. Now 1 last thing... Let's make every day as magical as the first!
+        </p>
+        <h2 style="color: var(--castle-gold); margin-top: 10px;">✨ THE END... OF THE BEGINNING ✨</h2>
+    </div>
+
+    <script>
+        function nextPage(pageNum) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => {
+                p.classList.remove('active');
+                p.style.display = 'none';
+            });
+
+            const targetPage = document.getElementById('page' + pageNum);
+            if (targetPage) {
+                targetPage.style.display = 'flex';
+                setTimeout(() => {
+                    targetPage.classList.add('active');
+                }, 10);
+            }
+        }
+
+       function checkPassword() {
+    const pass = document.getElementById('passInput').value.trim();
+    const error = document.getElementById('error');
+    const song = document.getElementById('duoSong'); // Get the audio element
+
+    // Checking for "Shruti" (case-insensitive for safety)
+    if(pass.toLowerCase() === "shruti") {
+        // Start the music
+        song.volume = 0.5; // Set volume to 50%
+        song.play().catch(e => console.log("Music needs a click to start"));
+        
+        nextPage(3);
+    } else {
+        error.style.display = 'block';
+        const input = document.getElementById('passInput');
+        input.style.borderColor = 'red';
+        // Shake effect
+        input.style.transform = "translateX(5px)";
+        setTimeout(() => { input.style.transform = "translateX(-5px)"; }, 100);
+        setTimeout(() => { input.style.transform = "translateX(0)"; }, 200);
+    }
+}
+    </script>
+</body>
+</html>
